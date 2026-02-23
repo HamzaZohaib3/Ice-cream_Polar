@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %} Contact {% endblock title %}
+
+{% block body %} 
+
+<div class="w-100">
+    <img 
+        src="https://t4.ftcdn.net/jpg/02/68/69/01/360_F_268690193_VzF1guInjm0SReNrjhtox2mqCdUYZylv.jpg"
+        class="img-fluid"
+        alt="Contact Banner"
+        style="width: 100%; height: 50vh; object-fit: cover;"
+    >
+</div>
+
+<!-- CONTACT FORM SECTION -->
+<div class="container mt-5 mb-5">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Contact Us</h2>
+        <form method="POST" action="/contact">
+            {% csrf_token %}
+            <!-- Username -->
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input 
+                    type="text" 
+                    id="name"
+                    name="name"
+                    class="form-control" 
+                    placeholder="Enter your full name">
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email"
+                    name="email"
+                    placeholder="name@example.com">
+                <div class="form-text">
+                    We’ll never share your email with anyone else.
+                </div>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input 
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="form-control"
+                    placeholder="03XX-XXXXXXX">
+            </div>
+
+            <!-- Message Box -->
+            <div class="mb-3">
+                <label class="form-label">Your Message</label>
+                <textarea class="form-control" rows="4" id="message" name="message" placeholder="Type your message..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100">
+                Submit
+            </button>
+        </form>
+    </div>
+</div>
+
+
+{% endblock body %}
